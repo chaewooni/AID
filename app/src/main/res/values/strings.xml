@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AID_v2</string>
+
+    <string-array name="room_locations">
+        <item>거실</item>
+        <item>안방</item>
+        <item>주방</item>
+        <item>베란다</item>
+        <item>창고</item>
+        <item>기타</item>
+    </string-array>
+</resources>

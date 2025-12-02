@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    android:background="#1E1E1E"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/mainTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="AID Fire System"
+        android:textSize="36sp"
+        android:letterSpacing="0.01"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        android:layout_marginTop="40dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/appLogo"/>
+
+    <ImageView
+        android:id="@+id/appLogo"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:src="@drawable/aid_logo"
+        android:contentDescription="AID Team Logo"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/mainTitle"
+        app:layout_constraintBottom_toBottomOf="@id/mainTitle"/>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/statusCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        app:cardCornerRadius="25dp"
+        app:cardElevation="8dp"
+        app:cardBackgroundColor="#2C2C2C"
+        app:strokeWidth="0dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground"
+        app:layout_constraintTop_toBottomOf="@id/appLogo">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CONNECTION STATUS"
+                android:textSize="14sp"
+                android:textColor="#AAAAAA"/>
+
+            <TextView
+                android:id="@+id/statusTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DANGER: Disconnected"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#FF5722"
+                android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="탭하여 연결/제어 화면으로 이동"
+                android:textSize="12sp"
+                android:textColor="#666666"
+                android:layout_marginTop="8dp"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <Button
+        android:id="@+id/scanButton"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:text="START CONNECTION &amp; SCAN"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        android:backgroundTint="#FF5722"
+        app:cornerRadius="32dp"
+        app:elevation="10dp"
+        app:layout_constraintTop_toBottomOf="@id/statusCard"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="32dp"/>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/controlCardButton"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="4dp"
+        android:layout_marginTop="24dp"
+        app:cardBackgroundColor="#2C2C2C"
+        app:layout_constraintTop_toBottomOf="@id/scanButton">
+        <TextView
+            android:id="@+id/controlButton"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="펌프 수동 제어 및 상태 확인"
+            android:textSize="17sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@android:color/white"/>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/safetyCardButton"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="#2C2C2C"
+        android:layout_marginTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/controlCardButton">
+        <TextView
+            android:id="@+id/safetyButton"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="🔥 화재 안전 수칙 확인"
+            android:textSize="17sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@android:color/white"/>
+    </com.google.android.material.card.MaterialCardView>
+
+    <ImageView
+        android:id="@+id/footerImageTape"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:src="@drawable/pattern_diagonal_stripe"
+        android:scaleType="centerCrop"
+        android:contentDescription="환경설정 버튼"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:paddingStart="-24dp"
+        android:paddingEnd="-24dp"/>
+
+    <TextView
+        android:id="@+id/settingsTextOverlay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="⚙️ 환경설정 ⚙️"
+        android:background="#1E1E1E"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="@id/footerImageTape"
+        app:layout_constraintEnd_toEndOf="@id/footerImageTape"
+        app:layout_constraintTop_toTopOf="@id/footerImageTape"
+        app:layout_constraintBottom_toBottomOf="@id/footerImageTape"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
